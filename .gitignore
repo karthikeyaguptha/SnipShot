@@ -1,0 +1,18 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+TestResults/
+publish/
+artifacts/
+*.log
+*.nupkg
+## Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

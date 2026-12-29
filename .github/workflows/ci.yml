@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore SnipShot.sln
+
+      - name: Build
+        run: dotnet build SnipShot.sln -c Release --no-restore
+
+      - name: Unit tests
+        run: dotnet test SnipShot.sln -c Release --no-build
+
+      - name: Publish app
+        run: dotnet publish src/SnipShot.App/SnipShot.App.csproj -c Release -o publish
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnipShot-win
+          path: publish/
