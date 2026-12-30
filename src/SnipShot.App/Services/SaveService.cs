@@ -18,4 +18,14 @@ internal static class SaveService
         File.WriteAllBytes(path, ImageEncoding.Encode(image, settings.Format, settings.JpegQuality));
         return path;
     }
+
+    /// <summary>Writes to an explicit path ("Save As"). The format follows the file extension.</summary>
+    public static void SaveAs(PixelBuffer image, string path, int jpegQuality)
+    {
+        string extension = Path.GetExtension(path);
+        var format = extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) || extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase)
+            ? ImageFileFormat.Jpeg
+            : ImageFileFormat.Png;
+        File.WriteAllBytes(path, ImageEncoding.Encode(image, format, jpegQuality));
+    }
 }

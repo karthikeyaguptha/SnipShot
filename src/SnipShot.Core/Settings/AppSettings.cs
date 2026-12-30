@@ -24,7 +24,7 @@ public sealed class AppSettings
     public bool ShowNotification { get; set; } = true;
     public bool RunAtStartup { get; set; } = false;
 
-    // Floating thumbnail (implemented in milestone M2; stored now so the file format stays stable)
+    // Floating thumbnail
     public bool ShowThumbnail { get; set; } = true;
     public int ThumbnailSeconds { get; set; } = 6;
 

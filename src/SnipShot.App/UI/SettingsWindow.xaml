@@ -74,7 +74,15 @@
                 <CheckBox x:Name="AutoCopyCheck" Content="Copy every screenshot to the clipboard" Margin="0,0,0,6" />
                 <CheckBox x:Name="AutoSaveCheck" Content="Automatically save every screenshot to the folder above" Margin="0,0,0,6" />
                 <CheckBox x:Name="AllMonitorsCheck" Content="Full-screen capture includes all monitors (otherwise: the monitor under the cursor)" Margin="0,0,0,6" />
-                <CheckBox x:Name="NotifyCheck" Content="Show a notification after each capture" Margin="0,0,0,6" />
+                <CheckBox x:Name="ThumbnailCheck" Content="Show a floating thumbnail after each capture" Margin="0,0,0,6" />
+                <StackPanel Orientation="Horizontal" Margin="20,0,0,6">
+                    <TextBlock Text="Close it after" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Slider x:Name="SecondsSlider" Minimum="1" Maximum="60" Width="180" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="OnSecondsChanged"
+                            IsEnabled="{Binding IsChecked, ElementName=ThumbnailCheck}" />
+                    <TextBlock x:Name="SecondsLabel" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <CheckBox x:Name="NotifyCheck" Content="When the thumbnail is off, show a notification instead" Margin="0,0,0,6" />
                 <CheckBox x:Name="StartupCheck" Content="Start SnipShot when I sign in to Windows" />
             </StackPanel>
         </GroupBox>

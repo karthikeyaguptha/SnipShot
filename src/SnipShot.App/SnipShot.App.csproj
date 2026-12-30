@@ -22,4 +22,7 @@
     <ProjectReference Include="..\SnipShot.Core\SnipShot.Core.csproj" />
   </ItemGroup>
 
+  <!-- App, window, notification and tray icon are generated from the PNGs in assets/icons -->
+  <Import Project="..\..\build\Icon.targets" />
+
 </Project>

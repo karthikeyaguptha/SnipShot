@@ -1,6 +1,4 @@
-using SnipShot.Native;
 using Drawing = System.Drawing;
-using Drawing2D = System.Drawing.Drawing2D;
 using WinForms = System.Windows.Forms;
 
 namespace SnipShot.Shell;
@@ -34,7 +32,7 @@ internal sealed class TrayIconController : IDisposable
 
         _icon = new WinForms.NotifyIcon
         {
-            Icon = CreateIcon(),
+            Icon = LoadIcon(),
             Text = tooltip.Length > 63 ? tooltip.Substring(0, 63) : tooltip,   // NotifyIcon limit
             Visible = true,
             ContextMenuStrip = menu,
@@ -56,53 +54,13 @@ internal sealed class TrayIconController : IDisposable
         _icon.ShowBalloonTip(4000);
     }
 
-    /// <summary>Draws a simple "crop marks" icon at runtime so no binary asset is needed yet (real icon arrives in M5).</summary>
-    private static Drawing.Icon CreateIcon()
+    /// <summary>Loads the icon generated at build time from assets/icons, at the size the tray needs for this DPI.</summary>
+    private static Drawing.Icon LoadIcon()
     {
-        using var bitmap = new Drawing.Bitmap(32, 32, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-        using (var g = Drawing.Graphics.FromImage(bitmap))
-        {
-            g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias;
-            g.Clear(Drawing.Color.Transparent);
-
-            using var background = new Drawing.SolidBrush(Drawing.Color.FromArgb(255, 14, 116, 144));
-            using var path = RoundedRect(new Drawing.Rectangle(1, 1, 30, 30), 7);
-            g.FillPath(background, path);
-
-            using var pen = new Drawing.Pen(Drawing.Color.White, 3f)
-            {
-                StartCap = Drawing2D.LineCap.Round,
-                EndCap = Drawing2D.LineCap.Round,
-                LineJoin = Drawing2D.LineJoin.Round,
-            };
-            g.DrawLines(pen, new[] { new Drawing.Point(9, 15), new Drawing.Point(9, 9), new Drawing.Point(15, 9) });
-            g.DrawLines(pen, new[] { new Drawing.Point(17, 9), new Drawing.Point(23, 9), new Drawing.Point(23, 15) });
-            g.DrawLines(pen, new[] { new Drawing.Point(23, 17), new Drawing.Point(23, 23), new Drawing.Point(17, 23) });
-            g.DrawLines(pen, new[] { new Drawing.Point(15, 23), new Drawing.Point(9, 23), new Drawing.Point(9, 17) });
-        }
-
-        IntPtr handle = bitmap.GetHicon();
-        try
-        {
-            using var temporary = Drawing.Icon.FromHandle(handle);
-            return (Drawing.Icon)temporary.Clone();   // clone so we can free the native handle
-        }
-        finally
-        {
-            NativeMethods.DestroyIcon(handle);
-        }
-    }
-
-    private static Drawing2D.GraphicsPath RoundedRect(Drawing.Rectangle r, int radius)
-    {
-        int d = radius * 2;
-        var path = new Drawing2D.GraphicsPath();
-        path.AddArc(r.X, r.Y, d, d, 180, 90);
-        path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-        path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
-        path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
-        path.CloseFigure();
-        return path;
+        using var stream = typeof(TrayIconController).Assembly.GetManifestResourceStream("SnipShot.app.ico");
+        return stream is null
+            ? (Drawing.Icon)Drawing.SystemIcons.Application.Clone()
+            : new Drawing.Icon(stream, WinForms.SystemInformation.SmallIconSize);
     }
 
     public void Dispose()

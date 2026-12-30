@@ -1,0 +1,29 @@
+<Project>
+  <!--
+    To redesign the icon, replace the PNGs in assets/icons (square, transparent background).
+    Each file is used for its own pixel size; missing sizes are shrunk from the next larger file.
+    One file of 256x256 or more is enough (delete the others, or small sizes keep the old design).
+    Every build turns the folder into obj/app.ico: .exe, windows, notifications and tray.
+  -->
+  <PropertyGroup>
+    <IconSourceFolder>$(MSBuildThisFileDirectory)..\assets\icons</IconSourceFolder>
+    <GeneratedIcon>$(MSBuildProjectDirectory)\obj\app.ico</GeneratedIcon>
+    <ApplicationIcon>$(GeneratedIcon)</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(GeneratedIcon)" LogicalName="SnipShot.app.ico" />
+  </ItemGroup>
+
+  <UsingTask TaskName="PngToIco" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)PngToIco.cs" />
+    </Task>
+  </UsingTask>
+
+  <!-- No Inputs/Outputs on purpose: regenerate every build so that a replaced image is never missed,
+       even when a new file has an OLDER timestamp (copied or downloaded files keep their dates). -->
+  <Target Name="GenerateAppIcon" BeforeTargets="PrepareForBuild">
+    <PngToIco SourceFolder="$(IconSourceFolder)" Destination="$(GeneratedIcon)" />
+  </Target>
+</Project>

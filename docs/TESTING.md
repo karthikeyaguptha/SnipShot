@@ -36,6 +36,25 @@ Quit SnipShot (tray → Quit) before rebuilding, or the build fails because the 
 | S-11 | Toggle "Start when I sign in", sign out and in | Behaves as set |
 | S-12 | Tray → Quit | Process is gone from Task Manager |
 | S-13 | Type in Notepad and press the full-screen hotkey | Capture works and Notepad keeps focus |
+| S-14 | Check the icon on `SnipShot.exe`, in the tray, in a notification and on the Settings window | The new icon everywhere. If Explorer shows the old one, copy the build to a new folder (Windows caches icons) |
+
+### Floating thumbnail (M2)
+The thumbnail is deliberately **invisible to screenshot tools**. To report a visual problem, take a photo with your phone.
+
+| ID | Steps | Expected |
+|---|---|---|
+| T2-01 | Press the full-screen hotkey | Thumbnail appears bottom-right of the monitor under the mouse, above the taskbar |
+| T2-02 | Keep typing in Notepad while it shows; press Alt+Tab | Typing is not interrupted; the thumbnail is not in Alt+Tab |
+| T2-03 | Wait; capture again and hover over it | Closes after the set time; stays while hovered |
+| T2-04 | Capture 6 times quickly | At most 4 are stacked, newest on top, oldest removed |
+| T2-05 | Capture while a thumbnail is visible, then paste | The thumbnail is not in the image |
+| T2-06 | Click Copy, then Save, then Open folder | Pastes correctly; file created; folder opens with the file selected |
+| T2-07 | Drag the thumbnail to the desktop, Slack or Teams, and an email | The image arrives |
+| T2-08 | Click Pin; drag it; right-click → Save As; press Esc | Moves, saves in the chosen format, closes |
+| T2-09 | Settings → turn the thumbnail off, capture | No thumbnail; clipboard and notification work |
+| T2-10 | With a thumbnail visible press `Ctrl+Shift+X`, then `Esc` | Hidden under the overlay, returns afterwards |
+| T2-11 | Capture on each monitor at different scaling | Correct size and corner on each |
+| T2-12 | Click a thumbnail button while another app has focus | The other app keeps focus |
 
 ### M0 DPI spike (most important result to report)
 Press `Ctrl+Shift+X`. On **every** monitor check:

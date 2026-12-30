@@ -29,12 +29,15 @@ public partial class SettingsWindow : Window
         AutoCopyCheck.IsChecked = settings.AutoCopy;
         AutoSaveCheck.IsChecked = settings.AutoSave;
         AllMonitorsCheck.IsChecked = settings.FullCaptureAllMonitors;
+        ThumbnailCheck.IsChecked = settings.ShowThumbnail;
+        SecondsSlider.Value = settings.ThumbnailSeconds;
         NotifyCheck.IsChecked = settings.ShowNotification;
         StartupCheck.IsChecked = settings.RunAtStartup;
 
         _ready = true;
         UpdateQualityUi();
         UpdatePreview();
+        UpdateSecondsLabel();
     }
 
     private ImageFileFormat SelectedFormat => FormatCombo.SelectedIndex == 1 ? ImageFileFormat.Jpeg : ImageFileFormat.Png;
@@ -62,6 +65,14 @@ public partial class SettingsWindow : Window
     {
         if (!_ready) return;
         UpdateQualityUi();
+    }
+
+    private void UpdateSecondsLabel() => SecondsLabel.Text = $"{(int)SecondsSlider.Value} seconds";
+
+    private void OnSecondsChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (!_ready) return;
+        UpdateSecondsLabel();
     }
 
     private void OnTemplateChanged(object sender, TextChangedEventArgs e)
@@ -106,6 +117,8 @@ public partial class SettingsWindow : Window
         s.AutoCopy = AutoCopyCheck.IsChecked == true;
         s.AutoSave = AutoSaveCheck.IsChecked == true;
         s.FullCaptureAllMonitors = AllMonitorsCheck.IsChecked == true;
+        s.ShowThumbnail = ThumbnailCheck.IsChecked == true;
+        s.ThumbnailSeconds = (int)SecondsSlider.Value;
         s.ShowNotification = NotifyCheck.IsChecked == true;
         s.RunAtStartup = StartupCheck.IsChecked == true;
 

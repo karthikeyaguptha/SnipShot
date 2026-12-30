@@ -17,6 +17,7 @@ public partial class App : Application
     private TrayIconController? _tray;
     private HotkeyService? _hotkeys;
     private CaptureCoordinator? _coordinator;
+    private ThumbnailManager? _thumbnails;
     private SettingsWindow? _settingsWindow;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -55,7 +56,9 @@ public partial class App : Application
         if (settingsWarning is not null) Logger.Warn(settingsWarning);
 
         _tray = new TrayIconController($"{AppInfo.Name} {version}");
-        _coordinator = new CaptureCoordinator(() => _settings, _tray);
+        DragExport.Cleanup();
+        _thumbnails = new ThumbnailManager(message => _tray?.ShowBalloon(AppInfo.Name, message));
+        _coordinator = new CaptureCoordinator(() => _settings, _tray, _thumbnails);
         _hotkeys = new HotkeyService();
 
         _hotkeys.HotkeyPressed += OnHotkey;
@@ -178,6 +181,8 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         Logger.Info("Exiting");
+        try { _thumbnails?.CloseAll(); } catch { /* ignore */ }
+        if (_thumbnails is not null) DragExport.Cleanup();   // not for a second instance that exits immediately
         try { _hotkeys?.Dispose(); } catch { /* ignore */ }
         try { _tray?.Dispose(); } catch { /* ignore */ }
         try { _singleInstance?.ReleaseMutex(); } catch { /* not owned (second instance) */ }

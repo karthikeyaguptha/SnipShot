@@ -4,7 +4,7 @@
 
 - **Owner:** Karthik
 - **Plan version:** 1.1 — 2026-12-28
-- **Release:** V1 (`1.0.0`); current development build `1.0.0-alpha.1`
+- **Release:** V1 (`1.0.0`); current development build `1.0.0-alpha.2`
 - **Repository:** https://github.com/karthikeyaguptha/SnipShot.git
 - **Product name:** `SnipShot` (owner-chosen, LOCKED)
 - **Origin:** simplified Windows 11 take on [macshot](https://github.com/sw33tLie/macshot) (macOS, Swift/AppKit, GPLv3). Not a port: a rewrite of a small subset.
@@ -262,10 +262,10 @@ Legend: `[x]` done and verified · `[~]` code written, **not yet verified on Win
 - [x] Unit tests: filename formatter, settings round-trip, hotkeys, geometry, pixel buffer
 
 ### M2 — Floating thumbnail + toast (3.5–6 d)
-- [ ] `FloatingThumbnailWindow` (FT-1…5, FT-8, FT-10)
-- [ ] Hover actions Copy/Save/Pin/Close; stack manager
-- [ ] Drag-out (FT-6), Pin (FT-7)
-- [ ] Toast + fallback logic (FT-9)
+- [~] `FloatingThumbnailWindow` (FT-1…5, FT-8, FT-10: rounded corners and a border; no custom shadow)
+- [~] Hover actions Copy/Save/Pin/Close; stack manager
+- [~] Drag-out (FT-6), Pin (FT-7)
+- [~] Notification + fallback logic (FT-9; used only when the thumbnail is off)
 
 ### M3 — Region overlay (6–9 d)
 - [ ] Per-monitor overlay windows with frozen, dimmed image (RS-1)
@@ -388,7 +388,7 @@ Annotation undo/redo, hit-testing, filename formatting/sanitising, settings roun
 |---|---|---|
 | M0 Setup & spikes | ◐ Awaiting Windows test | Record S-02 and DPI spike results here |
 | M1 Shell + full capture | ◐ Awaiting Windows test | Smoke tests S-01…S-13 in docs/TESTING.md |
-| M2 Floating thumbnail + toast | ☐ Not started | |
+| M2 Floating thumbnail + toast | ◐ Awaiting Windows test | T2-01…T2-12 in docs/TESTING.md |
 | M3 Region overlay | ☐ Not started | |
 | M4 Annotation + export | ☐ Not started | |
 | M5 Package & harden | ☐ Not started | |
@@ -403,3 +403,5 @@ Annotation undo/redo, hit-testing, filename formatting/sanitising, settings roun
 |---|---|---|---|---|
 | 2026-12-21 | Claude (planning) | Analysed macshot repo and site; feasibility and effort for full port, then narrowed scope; wrote this plan | Scope narrowed to essentials; Windows 11 only | Owner to answer Q1–Q7; next step M0 spikes |
 | 2026-12-28 | Claude (build) | M0 spike and M1 code written; 63 Core tests passed in a Linux sandbox via an xUnit shim; interop/capture code compiled there; WPF app NOT compiled or run | See 4.3 | Owner: push, check CI, run docs/TESTING.md, report results. Then M2 |
+| 2026-12-30 | Claude (build) | Icon is generated at build time from `assets/icons` (`build/Icon.targets`, `build/PngToIco.cs`); build step tested on Linux with a small app | Owner chose the current icon, may redesign; replacing the PNGs is enough | Owner: copy own PNGs, push, check CI and S-14 |
+| 2026-12-30 | Claude (build) | M2 written (thumbnail, pin, drag-out, settings); 79 Core tests pass via shim; WPF parts not compiled locally | Started M2 although M0/M1 manual results are not reported yet (owner asked to continue). Stack limit 4; Save As lives on the pin window | Owner: check CI, run smoke + DPI tests and T2-01…T2-12. M3 needs the DPI spike result first |
